@@ -1,0 +1,372 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Someone Special ♡</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #080b1c;
+  color: #f5eafa;
+  font-family: Georgia, serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+#stars {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.star {
+  position: absolute;
+  background: white;
+  border-radius: 50%;
+  animation: twinkle 3s infinite alternate;
+}
+
+@keyframes twinkle {
+  from { opacity: .15; transform: scale(.7); }
+  to { opacity: 1; transform: scale(1.3); }
+}
+
+.screen {
+  min-height: 100vh;
+  display: none;
+  position: relative;
+  z-index: 1;
+  padding: 35px 20px;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  text-align: center;
+}
+
+.screen.active {
+  display: flex;
+  animation: appear 1.2s ease;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.moon {
+  font-size: 65px;
+  margin-bottom: 25px;
+  filter: drop-shadow(0 0 22px #c6a6ff);
+}
+
+.eyebrow {
+  color: #c6a9e8;
+  letter-spacing: 5px;
+  font-size: 11px;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+h1 {
+  font-size: clamp(38px, 8vw, 65px);
+  font-weight: normal;
+  line-height: 1.2;
+  color: #fff0fa;
+  text-shadow: 0 0 30px #a17bc9;
+}
+
+.subtitle {
+  color: #c8bfd9;
+  font-size: 17px;
+  line-height: 1.8;
+  max-width: 430px;
+  margin: 25px auto 35px;
+}
+
+button {
+  background: linear-gradient(135deg, #b79adf, #8065ad);
+  border: 1px solid #d8b9f3;
+  border-radius: 40px;
+  padding: 15px 30px;
+  color: #fff;
+  font-family: Georgia, serif;
+  font-size: 15px;
+  cursor: pointer;
+  transition: .3s;
+}
+
+button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 25px #9c77ca;
+}
+
+.letter {
+  width: min(100%, 600px);
+  background: rgba(32, 29, 55, .88);
+  border: 1px solid rgba(205, 177, 237, .3);
+  border-radius: 18px;
+  padding: clamp(25px, 6vw, 48px);
+  text-align: left;
+  box-shadow: 0 0 50px rgba(122, 85, 172, .15);
+  backdrop-filter: blur(12px);
+}
+
+.letter h2 {
+  color: #e6c9f6;
+  font-weight: normal;
+  font-size: 29px;
+  margin-bottom: 25px;
+  text-align: center;
+}
+
+.letter p {
+  color: #e5dceb;
+  font-size: 16px;
+  line-height: 2;
+  margin-bottom: 19px;
+}
+
+.signature {
+  text-align: right;
+  color: #d9b6f1;
+  font-style: italic;
+  margin-top: 30px;
+}
+
+.heart {
+  color: #e9a8cf;
+  font-size: 28px;
+  margin: 25px;
+  animation: heartbeat 2s infinite;
+}
+
+@keyframes heartbeat {
+  50% { transform: scale(1.2); }
+}
+
+.small {
+  color: #9589ad;
+  font-size: 12px;
+  margin-top: 25px;
+  line-height: 1.8;
+}
+
+.music {
+  position: fixed;
+  right: 15px;
+  top: 15px;
+  z-index: 5;
+  padding: 10px 14px;
+  font-size: 12px;
+  background: #292344;
+  border-color: #74608e;
+}
+
+.final-text {
+  max-width: 480px;
+  line-height: 2;
+  color: #e5d8ed;
+  font-size: 18px;
+  margin: 25px auto;
+}
+
+@media(max-width: 500px) {
+  .letter p { font-size: 15px; }
+  .music { right: 10px; top: 10px; }
+}
+</style>
+</head>
+
+<body>
+
+<div id="stars"></div>
+
+<audio id="music" loop>
+  <source src="gentle-instrumental.mp3" type="audio/mpeg">
+</audio>
+
+<button class="music" id="musicBtn" onclick="toggleMusic()">
+  ♫ Music: Off
+</button>
+
+<section class="screen active" id="home">
+  <div class="moon">☾</div>
+  <div class="eyebrow">A little secret</div>
+
+  <h1>For Someone<br>Special ♡</h1>
+
+  <p class="subtitle">
+    There's something I've wanted to tell you
+    for a very long time.
+    <br>
+    Maybe tonight is the right time.
+  </p>
+
+  <button onclick="startExperience()">
+    Open my little world →
+  </button>
+
+  <p class="small">
+    Written under the same sky, with sincerity.
+  </p>
+</section>
+
+<section class="screen" id="letterScreen">
+
+  <div class="eyebrow">Something from my heart</div>
+
+  <div class="letter">
+    <h2>Dear [Her Name],</h2>
+
+    <p>
+      I honestly don't know where to begin.
+      I've kept these words to myself for
+      quite a long time, and putting them
+      into words isn't as easy as I imagined.
+    </p>
+
+    <p>
+      Somewhere along the way, you became
+      someone really special to me.
+      Every conversation, every little moment
+      and every time we talked has meant
+      more to me than you probably know.
+    </p>
+
+    <p>
+      There's something I've wanted to tell
+      you for years. The truth is, I have
+      feelings for you. I like you, and
+      I've liked you for a long time.
+    </p>
+
+    <p>
+      I kept it to myself because I was
+      afraid. Afraid that things might change,
+      that I might lose what we already have,
+      or that my feelings might not be mutual.
+    </p>
+
+    <p>
+      But I didn't want another year to pass
+      without being honest with you.
+      So here I am, finally telling you
+      something I've carried in my heart.
+    </p>
+
+    <p>
+      I don't have everything figured out.
+      I'm still learning, growing and trying
+      to become a better version of myself.
+      But my feelings are genuine.
+    </p>
+
+    <div class="signature">
+      With sincerity,<br>
+      [Your Name]
+    </div>
+  </div>
+
+  <div class="heart">♡</div>
+
+  <button onclick="showEnding()">
+    One last thing →
+  </button>
+</section>
+
+<section class="screen" id="ending">
+
+  <div class="moon">🌙</div>
+
+  <div class="eyebrow">Before you go</div>
+
+  <h1>That's all<br>I wanted to say.</h1>
+
+  <p class="final-text">
+    You don't have to give me an answer
+    right now. I don't want you to feel
+    pressured in any way.
+    <br><br>
+    Whatever you feel, I will respect it.
+    I just wanted you to know that
+    someone out here genuinely cares
+    about you.
+    <br><br>
+    Thank you for being part of my story.
+  </p>
+
+  <div class="heart">♡</div>
+
+  <p class="small">
+    A new year, an honest heart.<br>
+    December 31, 2026
+  </p>
+
+</section>
+
+<script>
+
+const stars = document.getElementById("stars");
+
+for (let i = 0; i < 110; i++) {
+  const star = document.createElement("div");
+  star.className = "star";
+
+  const size = Math.random() * 3 + 1;
+  star.style.width = size + "px";
+  star.style.height = size + "px";
+  star.style.left = Math.random() * 100 + "%";
+  star.style.top = Math.random() * 100 + "%";
+  star.style.animationDelay = Math.random() * 4 + "s";
+
+  stars.appendChild(star);
+}
+
+function changeScreen(id) {
+  document.querySelectorAll(".screen").forEach(screen => {
+    screen.classList.remove("active");
+  });
+
+  document.getElementById(id).classList.add("active");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function startExperience() {
+  changeScreen("letterScreen");
+}
+
+function showEnding() {
+  changeScreen("ending");
+}
+
+const music = document.getElementById("music");
+const musicBtn = document.getElementById("musicBtn");
+
+async function toggleMusic() {
+  if (music.paused) {
+    try {
+      await music.play();
+      musicBtn.textContent = "♫ Music: On";
+    } catch (error) {
+      musicBtn.textContent = "♫ Tap to retry";
+    }
+  } else {
+    music.pause();
+    musicBtn.textContent = "♫ Music: Off";
+  }
+}
+
+</script>
+
+</body>
+</html>
